@@ -1267,6 +1267,7 @@ const BUILDINGS = [
   {id:'skate',    x:2500,y:530, w:175,h:130,emoji:'🛹',name:'Skate Park',      color:'#FFFACD',border:'#F9CA24'},
   {id:'clubhouse',x:1130,y:650, w:175,h:130,emoji:'🏠',name:'Club House',      color:'#FFB7C5',border:'#FF85A1'},
   {id:'portal',   x:1380,y:820, w:220,h:160,emoji:'🚌',name:'City Bus Station', color:'#FF85A1',border:'#FF85A1'},
+  {id:'tinleysplayworld', x:1960,y:1780,w:250,h:165,emoji:'🎥',name:"Tinley’s Play World",color:'#FFD6F3',border:'#FF4FB3'},
 ];
 CITY_BUILDINGS.kawaii = BUILDINGS;
 activeBuildings = BUILDINGS;
@@ -3009,9 +3010,42 @@ function enterBuilding(id){
     icecream:null,candy:null,toystore:null,museum:null,zoo:null,aquarium:null,
     bowling:null,music:null,skate:null,clubhouse:null,market:null,pizza:null,
     sushi:null,bubble:null,tacos:null,craft:null,garden:null,daycare:null,
+    tinleysplayworld: buildTinleysPlayWorld,
   };
   const fn = actions[id];
   if(fn) fn();
+}
+
+
+function buildTinleysPlayWorld(){
+  openModal('🎥 Tinley’s Play World','Your official YouTube studio in My Little Cute World! ✨',`
+    <div style="text-align:center">
+      <div style="font-size:4rem;margin:8px 0">🎥🌈▶️</div>
+      <h3 style="margin:8px 0;color:#FF4FB3">Welcome to Tinley’s Play World!</h3>
+      <p style="line-height:1.5">Make cute videos, roleplay, decorate the studio, and tell everyone about your published game.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px">
+        <button class="btn btn-pink" onclick="makeTinleyVideo()">🎬 Film a Video</button>
+        <button class="btn btn-purple" onclick="decorateTinleyStudio()">✨ Decorate Studio</button>
+        <button class="btn btn-blue" onclick="doSimpleAct('happy',18,'education',8,'🎤 You practiced being a great host!',0)">🎤 Practice Intro</button>
+        <button class="btn btn-yellow" onclick="sharePublishedGame()">🌎 Share Game Link</button>
+      </div>
+      <div style="margin-top:14px;padding:12px;border-radius:16px;background:#FFF0FA;border:2px dashed #FF85C8">
+        <b>Channel:</b> Tinley’s Play World 💖<br>
+        <span style="font-size:.9rem">A cute place for games, roleplay, and fun!</span>
+      </div>
+    </div>
+  `);
+}
+function makeTinleyVideo(){
+  G.money += 75; changeStat('happy',20); addNews('🎥 New Tinley’s Play World video posted! +$75'); showBuyResult('🎬 Video posted!<br>+$75 and +Happy','#FFD6F3'); checkAch(); save(); updateHUD();
+}
+function decorateTinleyStudio(){
+  if(G.money < 50){ showBuyResult('Need $50 to decorate the studio!','#FFB7C5'); return; }
+  G.money -= 50; changeStat('happy',15); addNews('✨ Tinley decorated her YouTube studio!'); showBuyResult('✨ Studio looks amazing!','#B5EAD7'); save(); updateHUD();
+}
+function sharePublishedGame(){
+  addNews('🌎 Shared My Little Cute World from Tinley’s Play World!');
+  showBuyResult('🌎 Share this link:<br><small>chrisai78tx.github.io/my-little-cute-world</small>','#C7CEEA');
 }
 
 // ===================== BUILDING MODALS =====================
